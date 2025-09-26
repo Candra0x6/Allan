@@ -83,10 +83,11 @@ export class GeminiService {
       const text = response.text();
       
       const parsedContent = this.parseCopywritingResponse(text);
+      const validation = validateCopywriting(parsedContent, formData);
       
       // Validate the generated content
       // const validation = validateCopywriting(parsedContent, formData);
-      this.logValidationResults('Copywriting', parsedContent, formData);
+      this.logValidationResults('Copywriting', validation, formData);
       
       if (!parsedContent) {
         // Use fallback content if validation fails
