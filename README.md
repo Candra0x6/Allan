@@ -1,22 +1,74 @@
-This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://nextjs.org/docs/app/api-reference/cli/create-next-app).
+# AILAN - AI-Powered Landing Page Builder
+
+This is a [Next.js](https://nextjs.org) project that integrates Google's Gemini AI to automatically generate landing page components including copywriting, images, and complete sections.
+
+## Features
+
+- **AI Copywriting**: Generate headlines, descriptions, and CTAs using Gemini API
+- **AI Image Generation**: Create hero banners, icons, and illustrations
+- **Component Generation**: Automatically build Hero, Features, Testimonials, Pricing, and CTA sections
+- **Dynamic Content**: Components fetch and generate content on-demand
+
+## API Routes
+
+### Generate Content
+```
+POST /api/generate-content
+```
+Generates complete landing page copy for hero, features, testimonials, pricing, and CTA based on industry, business category, and target audience.
+
+Request body example:
+```json
+{
+  "industry": "Technology",
+  "businessCategory": "SaaS Platform",
+  "targetAudience": "Small Business Owners"
+}
+```
+
+### Generate Images
+```
+POST /api/generate-images
+```
+Generates image URLs based on a list of prompts. Currently returns placeholders while enhancing prompts via Gemini.
+
+Request body example:
+```json
+{
+  "prompts": ["hero banner prompt", "feature icon prompt", "avatar prompt"]
+}
+```
 
 ## Getting Started
 
-First, run the development server:
+1. Set up your Google Gemini API key in `.env.local`:
+```
+GEMINI_API_KEY=your_api_key_here
+```
 
+2. Install dependencies:
+```bash
+npm install
+```
+
+3. Run the development server:
 ```bash
 npm run dev
-# or
-yarn dev
-# or
-pnpm dev
-# or
-bun dev
 ```
 
 Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
 
-You can start editing the page by modifying `app/page.tsx`. The page auto-updates as you edit the file.
+## Components
+
+The application includes the following AI-generated components:
+
+- **Hero**: Main banner section with title, subtitle, description, and CTA
+- **Features**: Feature showcase with titles and descriptions
+- **Testimonials**: User testimonials with quotes and roles
+- **Pricing**: Pricing tiers with features and costs
+- **CTA**: Call-to-action section
+
+Each component automatically generates content when no props are provided.
 
 This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
 
